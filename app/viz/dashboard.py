@@ -411,11 +411,23 @@ def main() -> None:
             padding: 14px 18px;
             margin-bottom: 18px;
         }
-        .ayush-banner h4 { margin: 0 0 4px 0; color: #2DD4BF; font-size: 0.95rem; letter-spacing: 0.03em; text-transform: uppercase; }
+        .ayush-banner h4 {
+            margin: 0 0 4px 0;
+            color: #2DD4BF;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
         .ayush-banner p { margin: 0; color: #CBD5E1; font-size: 0.88rem; }
     </style>
     """, unsafe_allow_html=True)
-    st.markdown('<div class="ayush-banner"><h4>PulseOps · Real-Time Anomaly Detection & Root-Cause Ranking</h4><p>Customized by Ayush Rathi · Conformal Prediction + Dependency Graph RCA + Evidently Drift</p></div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="ayush-banner">'
+        "<h4>PulseOps · Real-Time Anomaly Detection &amp; Root-Cause Ranking</h4>"
+        "<p>Built by Ayush Rathi · Conformal Prediction + Dependency Graph RCA"
+        " + Evidently Drift</p></div>",
+        unsafe_allow_html=True,
+    )
 
     st.sidebar.title("AIOps Copilot")
     graph_payload = _fetch_json("/graph")
