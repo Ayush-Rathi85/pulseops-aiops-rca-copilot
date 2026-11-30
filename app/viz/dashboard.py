@@ -391,7 +391,8 @@ def main() -> None:
     """Entry point for the dashboard."""
 
     st.set_page_config(page_title="PulseOps — AIOps Anomaly & RCA Copilot | Ayush Rathi", layout="wide")
-    st.markdown("""
+    st.markdown(
+        """
     <style>
         .stApp { background-color: #121619; color: #F1F5F9; }
         section[data-testid="stSidebar"] { background-color: #161C20; border-right: 1px solid #263138; }
@@ -420,7 +421,9 @@ def main() -> None:
         }
         .ayush-banner p { margin: 0; color: #CBD5E1; font-size: 0.88rem; }
     </style>
-    """, unsafe_allow_html=True)
+    """,
+        unsafe_allow_html=True,
+    )
     st.markdown(
         '<div class="ayush-banner">'
         "<h4>PulseOps · Real-Time Anomaly Detection &amp; Root-Cause Ranking</h4>"

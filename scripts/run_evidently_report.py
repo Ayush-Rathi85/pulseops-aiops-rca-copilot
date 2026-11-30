@@ -26,15 +26,13 @@ def load_measurements(service_id: str, limit: int) -> pd.DataFrame:
 
     settings = load_settings()
     engine = create_engine(settings.effective_db_url, future=True)
-    query = text(
-        """
+    query = text("""
         SELECT ts, y
         FROM measurements
         WHERE service_id = :service_id
         ORDER BY ts DESC
         LIMIT :limit
-        """
-    )
+        """)
     with engine.connect() as connection:
         df = pd.read_sql(query, connection, params={"service_id": service_id, "limit": limit})
     df.sort_values("ts", inplace=True)
